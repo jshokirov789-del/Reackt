@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Light & Dark Card</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Tokens ── */
+    :root {
+      --bg-page:    #EDEAE5;
+      --bg-card:    #FFFFFF;
+      --bg-panel:   #F4F1EC;
+      --border:     #DEDAD3;
+      --text:       #1A1A18;
+      --text-muted: #888780;
+      --accent-y:   #BA7517;
+      --accent-o:   #D85A30;
+      --toggle-bg:  #111111;
+      --toggle-fg:  #F1EFE8;
+      --shadow:     0 4px 24px rgba(0,0,0,0.09);
+      --transition: 0.35s cubic-bezier(.4,0,.2,1);
+    }
+
+    [data-theme="dark"] {
+      --bg-page:    #0E0E0C;
+      --bg-card:    #2C2C2A;
+      --bg-panel:   #1A1A18;
+      --border:     #444441;
+      --text:       #F1EFE8;
+      --text-muted: #888780;
+      --accent-y:   #EF9F27;
+      --accent-o:   #F0997B;
+      --toggle-bg:  #F1EFE8;
+      --toggle-fg:  #111111;
+      --shadow:     0 4px 32px rgba(0,0,0,0.40);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg-page);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      padding: 2rem;
+      transition: background var(--transition);
+    }
+
+    /* ── Top bar ── */
+    .topbar {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .mode-badge {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      transition: color var(--transition);
+      min-width: 36px;
+    }
+
+    /* ── Toggle switch ── */
+    .toggle {
+      position: relative;
+      width: 56px;
+      height: 28px;
+      cursor: pointer;
+    }
+
+    .toggle input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+      position: absolute;
+    }
+
+    .toggle-track {
+      position: absolute;
+      inset: 0;
+      background: var(--toggle-bg);
+      border-radius: 28px;
+      transition: background var(--transition);
+      display: flex;
+      align-items: center;
+      padding: 3px;
+    }
+
+    .toggle-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--toggle-fg);
+      transition: transform var(--transition), background var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    .toggle input:checked ~ .toggle-track .toggle-thumb {
+      transform: translateX(28px);
+    }
+
+    /* ── Card ── */
+    .card {
+      width: 300px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 2rem 1.75rem 1.75rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      transition:
+        background var(--transition),
+        border-color var(--transition),
+        box-shadow var(--transition);
+      animation: appear 0.4s ease both;
+    }
+
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .card-row {
+      font-size: 14.5px;
+      color: var(--text);
+      display: flex;
+      gap: 6px;
+      align-items: baseline;
+      flex-wrap: wrap;
+      transition: color var(--transition);
+    }
+
+    .accent-y {
+      color: var(--accent-y);
+      font-weight: 600;
+      transition: color var(--transition);
+    }
+
+    .accent-o {
+      color: var(--accent-o);
+      font-weight: 600;
+      transition: color var(--transition);
+    }
+
+    .sep {
+      height: 1px;
+      background: var(--border);
+      margin: 0.5rem 0;
+      transition: background var(--transition);
+    }
+
+    .num-label {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      transition: color var(--transition);
+    }
+
+    .big-number {
+      font-size: 64px;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--text);
+      margin-top: 0.15rem;
+      transition: color var(--transition), opacity 0.15s;
+    }
+
+    .big-number.flash {
+      opacity: 0.3;
+    }
+
+    /* ── Controls ── */
+    .controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+    }
+
+    input[type="text"] {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      padding: 8px 14px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      outline: none;
+      width: 150px;
+      transition: border-color 0.2s, background var(--transition), color var(--transition);
+    }
+
+    input[type="text"]:focus { border-color: var(--text-muted); }
+    input[type="text"]::placeholder { color: var(--text-muted); }
+
+    button.btn {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 18px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s, border-color var(--transition), color var(--transition);
+    }
+
+    button.btn:hover { background: var(--bg-panel); }
+    button.btn:active { transform: scale(0.97); }
+
+    button.btn.accent {
+      background: var(--toggle-bg);
+      color: var(--toggle-fg);
+      border-color: transparent;
+      transition: background var(--transition), color var(--transition);
+    }
+
+    button.btn.accent:hover { opacity: 0.88; }
+  </style>
+</head>
+<body>
+
+  <!-- Toggle row -->
+  <div class="topbar">
+    <span class="mode-badge">Light</span>
+
+    <label class="toggle" aria-label="Dark mode toggle">
+      <input type="checkbox" id="theme-toggle" onchange="toggleTheme(this)" />
+      <div class="toggle-track">
+        <div class="toggle-thumb" id="thumb">☀️</div>
+      </div>
+    </label>
+
+    <span class="mode-badge">Dark</span>
+  </div>
+
+  <!-- Card -->
+  <div class="card">
+    <div class="card-row">
+      Hello my name is: <span class="accent-y" id="name-out">name</span>
+    </div>
+    <div class="card-row">
+      This is the day: <span class="accent-o" id="date-out">–</span>
+    </div>
+    <div class="sep"></div>
+    <span class="num-label">A random number from 0 to 100:</span>
+    <span class="big-number" id="num-out">–</span>
+  </div>
+
+  <!-- Controls -->
+  <div class="controls">
+    <input type="text" id="name-input" placeholder="Ismingizni kiriting" />
+    <button class="btn" onclick="setName()">✓ Saqlash</button>
+    <button class="btn accent" onclick="refreshNum()">↻ Yangi son</button>
+  </div>
+
+  <script>
+    /* Date */
+    (function() {
+      const d = new Date();
+      const pad = n => String(n).padStart(2,'0');
+      document.getElementById('date-out').textContent =
+        pad(d.getDate()) + '.' + pad(d.getMonth()+1) + '.' + d.getFullYear();
+    })();
+
+    /* Random number */
+    function refreshNum() {
+      const el = document.getElementById('num-out');
+      el.classList.add('flash');
+      setTimeout(() => {
+        el.textContent = Math.floor(Math.random() * 101);
+        el.classList.remove('flash');
+      }, 120);
+    }
+    refreshNum();
+
+    /* Name */
+    function setName() {
+      const val = document.getElementById('name-input').value.trim() || 'name';
+      document.getElementById('name-out').textContent = val;
+    }
+    document.getElementById('name-input').addEventListener('keydown', e => {
+      if (e.key === 'Enter') setName();
+    });
+
+    /* Theme toggle */
+    function toggleTheme(cb) {
+      const isDark = cb.checked;
+      document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+      document.getElementById('thumb').textContent = isDark ? '🌙' : '☀️';
+    }
+  </script>
+
+</body>
+</html>
